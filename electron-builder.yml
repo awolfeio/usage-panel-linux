@@ -1,0 +1,50 @@
+appId: io.usagepanel.linux
+productName: UsagePanel
+executableName: usage-panel
+copyright: Copyright © UsagePanel Contributors
+directories:
+  output: release
+  buildResources: assets/icon
+files:
+  - dist/**/*
+  - assets/icon/png/**/*
+  - node_modules/sql.js/dist/sql-wasm.wasm
+  - package.json
+extraMetadata:
+  main: dist/main/index.js
+linux:
+  category: Utility
+  icon: assets/icon/linux
+  syncDesktopName: true
+  maintainer: UsagePanel Contributors
+  synopsis: AI coding tool usage limits panel
+  description: Desktop widget and system tray panel showing your Claude, ChatGPT Codex, Cursor, and Google AI usage limits in one place.
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+    - target: tar.gz
+      arch:
+        - x64
+  desktop:
+    entry:
+      Name: UsagePanel
+      Comment: Show AI coding tool usage limits in one place
+      Categories: Utility;Development;
+      StartupWMClass: usage-panel
+      Keywords: ai;claude;chatgpt;codex;cursor;gemini;usage;limits;
+deb:
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libuuid1
+    - libsecret-1-0
+    - libayatana-appindicator3-1 | libappindicator3-1

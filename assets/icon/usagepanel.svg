@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!--
+    UsagePanel app icon, used at 32 px and up (smaller sizes have their own hand-tuned files).
+    A Windows 11-style tile with three activity-ring gauges in the panel's provider accents:
+    warm orange (outer), teal (middle), slate blue (inner). Each ring is a sweep over a faint
+    track, starting at 12 o'clock and running clockwise; the outer arc ends in a soft glow.
+  -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3A3F9C"/>
+      <stop offset="0.55" stop-color="#1D1F45"/>
+      <stop offset="1" stop-color="#0C0D18"/>
+    </linearGradient>
+    <linearGradient id="highlight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="outer" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F29A6E"/>
+      <stop offset="1" stop-color="#D9663F"/>
+    </linearGradient>
+    <linearGradient id="middle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2FD3A5"/>
+      <stop offset="1" stop-color="#0E9A76"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A9B6D6"/>
+      <stop offset="1" stop-color="#6E7C9C"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <!-- Tile, highlight and a hairline edge. -->
+  <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#tile)"/>
+  <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#highlight)"/>
+  <rect x="12.75" y="12.75" width="230.5" height="230.5" rx="53.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+
+  <!--
+    Rings: circumference C = 2 pi r. The dash is the sweep, rotated so it starts at 12 o'clock.
+    outer r=80 (C=502.65) 72%, middle r=57 (C=358.14) 55%, inner r=34 (C=213.63) 38%.
+  -->
+  <g fill="none" stroke-linecap="round" stroke-width="17" transform="rotate(-90 128 128)">
+    <circle cx="128" cy="128" r="80" stroke="#FFFFFF" stroke-opacity="0.09"/>
+    <circle cx="128" cy="128" r="57" stroke="#FFFFFF" stroke-opacity="0.09"/>
+    <circle cx="128" cy="128" r="34" stroke="#FFFFFF" stroke-opacity="0.09"/>
+    <circle cx="128" cy="128" r="80" stroke="url(#outer)" stroke-dasharray="361.9 502.65"/>
+    <circle cx="128" cy="128" r="57" stroke="url(#middle)" stroke-dasharray="197.0 358.14"/>
+    <circle cx="128" cy="128" r="34" stroke="url(#inner)" stroke-dasharray="81.2 213.63"/>
+  </g>
+
+  <!-- Glow at the tip of the outer arc (72% of the way round = 259.2 degrees from 12 o'clock). -->
+  <circle cx="49.4" cy="143.0" r="10" fill="#FFC9A8" opacity="0.75" filter="url(#glow)"/>
+  <circle cx="49.4" cy="143.0" r="3.5" fill="#FFF3EA"/>
+</svg>
